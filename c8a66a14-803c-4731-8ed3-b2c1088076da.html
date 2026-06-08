@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Complete Map of Philosophy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1611;
+    --ink2: #3a3028;
+    --ink3: #5c5040;
+    --gold: #c49a3c;
+    --gold2: #e8c56a;
+    --gold3: #f5e4a8;
+    --gold-dim: #7a5e1e;
+    --parchment: #f8f2e4;
+    --parchment2: #f0e8d0;
+    --parchment3: #e5d8b8;
+    --slate: #2c3548;
+    --slate2: #3d4a62;
+    --slate3: #8090b0;
+    --teal: #2a6b6b;
+    --teal2: #3d8c8c;
+    --teal3: #a8d4d4;
+    --rust: #8b3a2a;
+    --rust2: #b85040;
+    --rust3: #e8c4bc;
+    --sage: #3a5c3a;
+    --sage2: #527a52;
+    --sage3: #bcd8bc;
+    --violet: #4a3070;
+    --violet2: #6a4898;
+    --violet3: #c8b8e8;
+    --paper: #faf6ec;
+    --divider: rgba(196, 154, 60, 0.3);
+    --divider2: rgba(196, 154, 60, 0.12);
+  }
+
+  body {
+    background: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .canvas {
+    width: 1600px;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Parchment texture overlay */
+  .canvas::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(ellipse at 20% 10%, rgba(196,154,60,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(42,107,107,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 30%, rgba(74,48,112,0.04) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .inner { position: relative; z-index: 1; }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--ink);
+    padding: 36px 60px 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      linear-gradient(135deg, rgba(196,154,60,0.15) 0%, transparent 40%),
+      linear-gradient(225deg, rgba(74,48,112,0.2) 0%, transparent 50%);
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 40px; }
+  .header-left { flex: 0 0 auto; }
+  .header-center { flex: 1; text-align: center; }
+  .header-right { flex: 0 0 300px; }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .main-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+  .main-title em { color: var(--gold2); font-style: italic; }
+  .subtitle {
+    font-family: 'Crimson Pro', serif;
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--slate3);
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .tagline {
+    font-family: 'Crimson Pro', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--gold3);
+    border-left: 2px solid var(--gold-dim);
+    padding-left: 14px;
+    margin-top: 12px;
+  }
+
+  .header-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--slate3);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), rgba(196,154,60,0.4), transparent);
+    margin: 20px 0 0;
+  }
+
+  /* Philosophy definition box in header */
+  .def-box {
+    background: rgba(196,154,60,0.1);
+    border: 0.5px solid rgba(196,154,60,0.3);
+    border-radius: 4px;
+    padding: 14px 16px;
+  }
+  .def-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .def-text { font-size: 13px; color: var(--slate3); line-height: 1.6; }
+  .def-text strong { color: var(--gold2); font-weight: 600; }
+
+  /* Core questions */
+  .core-q { margin-top: 12px; }
+  .cq-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    color: rgba(248,242,228,0.7);
+    margin-bottom: 4px;
+  }
+  .cq-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  /* ── BODY GRID ── */
+  .body {
+    display: grid;
+    grid-template-columns: 300px 1fr 300px;
+    gap: 0;
+    padding: 0 0 0;
+  }
+
+  .col-left { border-right: 0.5px solid var(--divider); }
+  .col-right { border-left: 0.5px solid var(--divider); }
+
+  /* ── SECTION MODULES ── */
+  .module {
+    padding: 20px 22px;
+    border-bottom: 0.5px solid var(--divider2);
+    position: relative;
+  }
+  .module:last-child { border-bottom: none; }
+
+  .mod-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 8.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mod-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--divider);
+  }
+  .mod-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink2);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .mod-title.gold { color: var(--gold-dim); }
+  .mod-title.slate { color: var(--slate); }
+  .mod-body { font-size: 12.5px; color: var(--ink3); line-height: 1.6; }
+
+  /* Philosopher cards */
+  .phil-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .phil-card {
+    background: var(--parchment2);
+    border: 0.5px solid var(--divider);
+    border-radius: 3px;
+    padding: 12px 10px;
+    position: relative;
+  }
+  .phil-era {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .phil-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink2);
+    margin-bottom: 6px;
+  }
+  .phil-dates { font-size: 10px; color: var(--ink3); font-style: italic; margin-bottom: 6px; }
+  .phil-ideas { font-size: 11px; color: var(--ink3); line-height: 1.5; }
+  .phil-quote {
+    font-family: 'Crimson Pro', serif;
+    font-size: 11px;
+    font-style: italic;
+    color: var(--slate2);
+    border-top: 0.5px solid var(--divider);
+    padding-top: 6px;
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+  .phil-accent {
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    border-radius: 3px 0 0 3px;
+  }
+  .accent-gold { background: var(--gold); }
+  .accent-teal { background: var(--teal2); }
+  .accent-rust { background: var(--rust2); }
+  .accent-violet { background: var(--violet2); }
+  .accent-sage { background: var(--sage2); }
+  .accent-slate { background: var(--slate2); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 20px;
+    margin-top: 8px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px; top: 6px; bottom: 6px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--gold), var(--teal2), var(--slate2));
+  }
+  .tl-item { position: relative; margin-bottom: 12px; }
+  .tl-dot {
+    position: absolute;
+    left: -16px;
+    top: 5px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: var(--paper);
+  }
+  .tl-dot.teal { border-color: var(--teal2); }
+  .tl-dot.slate { border-color: var(--slate2); }
+  .tl-dot.rust { border-color: var(--rust2); }
+  .tl-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--gold-dim);
+    margin-bottom: 2px;
+  }
+  .tl-content { font-size: 12px; color: var(--ink3); line-height: 1.5; }
+  .tl-content strong { color: var(--ink2); }
+
+  /* Tags/pills */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .tag-gold { background: rgba(196,154,60,0.15); color: var(--gold-dim); border: 0.5px solid rgba(196,154,60,0.3); }
+  .tag-teal { background: rgba(42,107,107,0.12); color: var(--teal); border: 0.5px solid rgba(42,107,107,0.3); }
+  .tag-slate { background: rgba(44,53,72,0.1); color: var(--slate2); border: 0.5px solid rgba(44,53,72,0.25); }
+  .tag-violet { background: rgba(74,48,112,0.1); color: var(--violet); border: 0.5px solid rgba(74,48,112,0.25); }
+  .tag-rust { background: rgba(139,58,42,0.1); color: var(--rust); border: 0.5px solid rgba(139,58,42,0.25); }
+  .tag-sage { background: rgba(58,92,58,0.1); color: var(--sage); border: 0.5px solid rgba(58,92,58,0.25); }
+
+  /* Center column main timeline */
+  .main-col { padding: 0; }
+
+  .era-block {
+    padding: 22px 28px;
+    border-bottom: 0.5px solid var(--divider2);
+    position: relative;
+  }
+  .era-block:last-child { border-bottom: none; }
+
+  .era-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 0.5px solid var(--divider);
+  }
+  .era-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink2);
+    line-height: 1.1;
+  }
+  .era-span {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    color: var(--gold-dim);
+    letter-spacing: 0.12em;
+  }
+  .era-desc { font-size: 13px; color: var(--ink3); line-height: 1.65; margin-bottom: 12px; }
+
+  /* 2-col grid inside era */
+  .era-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .era-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+  /* Connection arrow */
+  .arrow-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+    font-size: 11px;
+    color: var(--ink3);
+  }
+  .arrow-line {
+    flex: 1;
+    height: 1px;
+    background: var(--gold);
+    position: relative;
+  }
+  .arrow-line::after {
+    content: '▶';
+    position: absolute;
+    right: -6px;
+    top: -6px;
+    font-size: 8px;
+    color: var(--gold);
+  }
+
+  /* Axes matrix */
+  .axes-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .axis-a {
+    flex: 1;
+    text-align: right;
+    padding-right: 10px;
+    color: var(--slate);
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  .axis-sep {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    padding: 0 4px;
+    white-space: nowrap;
+  }
+  .axis-b {
+    flex: 1;
+    padding-left: 10px;
+    color: var(--teal);
+    font-weight: 600;
+    font-size: 12.5px;
+  }
+  .axis-desc { font-size: 10.5px; color: var(--ink3); font-style: italic; }
+
+  /* Highlight boxes */
+  .insight-box {
+    background: var(--parchment2);
+    border-left: 3px solid var(--gold);
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-radius: 0 3px 3px 0;
+  }
+  .insight-box.teal { border-left-color: var(--teal2); }
+  .insight-box.slate { border-left-color: var(--slate2); }
+  .insight-box.rust { border-left-color: var(--rust2); }
+  .insight-box.violet { border-left-color: var(--violet2); }
+  .insight-text { font-size: 12.5px; font-style: italic; color: var(--ink2); line-height: 1.5; }
+
+  /* Dark era block */
+  .era-dark {
+    background: #1e1c18;
+    color: var(--parchment);
+  }
+  .era-dark .era-name { color: var(--parchment); }
+  .era-dark .era-desc { color: rgba(248,242,228,0.7); }
+  .era-dark .mod-title { color: rgba(248,242,228,0.9); }
+  .era-dark .mod-body { color: rgba(248,242,228,0.65); }
+  .era-dark .phil-card { background: rgba(255,255,255,0.06); border-color: rgba(196,154,60,0.2); }
+  .era-dark .phil-name { color: var(--parchment); }
+  .era-dark .phil-ideas { color: rgba(248,242,228,0.65); }
+  .era-dark .insight-box { background: rgba(196,154,60,0.1); }
+  .era-dark .insight-text { color: var(--gold3); }
+  .era-dark .tag-gold { background: rgba(196,154,60,0.2); }
+  .era-dark .axes-row .axis-a { color: var(--gold2); }
+  .era-dark .axes-row .axis-b { color: var(--teal3); }
+
+  /* Future section */
+  .era-future {
+    background: #0f1420;
+    color: var(--parchment);
+  }
+  .era-future .era-name { color: var(--parchment); }
+  .era-future .era-desc { color: rgba(200,215,240,0.75); }
+  .era-future .phil-card { background: rgba(60,80,130,0.15); border-color: rgba(100,140,200,0.25); }
+  .era-future .phil-name { color: rgba(200,215,240,0.95); }
+  .era-future .phil-ideas { color: rgba(200,215,240,0.65); }
+  .era-future .insight-box { background: rgba(60,80,130,0.2); border-left-color: var(--slate3); }
+  .era-future .insight-text { color: rgba(200,215,240,0.9); }
+  .era-future .mod-title { color: rgba(200,215,240,0.9); }
+  .era-future .mod-body { color: rgba(200,215,240,0.65); }
+  .era-future .tl-date { color: var(--slate3); }
+  .era-future .tl-content { color: rgba(200,215,240,0.7); }
+  .era-future .tl-content strong { color: rgba(200,215,240,0.95); }
+
+  /* Synthesis / footer */
+  .synthesis {
+    background: var(--ink);
+    padding: 36px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .synthesis::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 30% 50%, rgba(196,154,60,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 50%, rgba(74,48,112,0.15) 0%, transparent 60%);
+  }
+  .synth-inner { position: relative; z-index: 1; }
+  .synth-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; align-items: start; }
+
+  .synth-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .synth-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .synth-title em { color: var(--gold2); font-style: italic; }
+  .synth-body { font-size: 13px; color: var(--slate3); line-height: 1.7; }
+
+  .final-insight {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-style: italic;
+    color: var(--gold2);
+    border-top: 1px solid rgba(196,154,60,0.3);
+    padding-top: 16px;
+    margin-top: 16px;
+    line-height: 1.4;
+  }
+
+  .synth-items { list-style: none; }
+  .synth-items li {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-size: 13px;
+    color: var(--slate3);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .synth-items li::before {
+    content: '◆';
+    font-size: 7px;
+    color: var(--gold);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+  .synth-items li strong { color: var(--paper); }
+
+  /* Axial age civilizations */
+  .axial-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .axial-civ {
+    text-align: center;
+    padding: 10px;
+    border-radius: 3px;
+    border: 0.5px solid var(--divider);
+  }
+  .axial-civ.india { background: rgba(196,154,60,0.08); }
+  .axial-civ.greece { background: rgba(44,53,72,0.07); }
+  .axial-civ.china { background: rgba(42,107,107,0.08); }
+  .axial-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .axial-civ.india .axial-name { color: var(--gold-dim); }
+  .axial-civ.greece .axial-name { color: var(--slate); }
+  .axial-civ.china .axial-name { color: var(--teal); }
+  .axial-items { font-size: 10.5px; color: var(--ink3); line-height: 1.7; }
+
+  /* Step numbers */
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--ink2);
+    color: var(--gold);
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    font-weight: 400;
+    flex-shrink: 0;
+  }
+
+  .divider-h { height: 0.5px; background: var(--divider); margin: 0; }
+
+  /* ── PROGRESSION RIBBON ── */
+  .progress-ribbon {
+    background: var(--ink2);
+    display: flex;
+    align-items: stretch;
+    border-top: 1px solid rgba(196,154,60,0.2);
+    border-bottom: 1px solid rgba(196,154,60,0.2);
+  }
+  .pr-item {
+    flex: 1;
+    padding: 10px 16px;
+    position: relative;
+    border-right: 0.5px solid rgba(196,154,60,0.15);
+    text-align: center;
+  }
+  .pr-item:last-child { border-right: none; }
+  .pr-era {
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .pr-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--paper);
+  }
+  .pr-arrow {
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: var(--gold);
+    z-index: 2;
+  }
+
+  .small-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .small-card {
+    background: var(--parchment2);
+    border: 0.5px solid var(--divider);
+    border-radius: 3px;
+    padding: 10px 10px;
+  }
+  .small-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink2);
+    margin-bottom: 5px;
+  }
+  .small-card-body { font-size: 11px; color: var(--ink3); line-height: 1.55; }
+
+</style>
+</head>
+<body>
+<div class="canvas">
+<div class="inner">
+
+<!-- ═══ HEADER ═══ -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-top">
+
+      <div class="header-left" style="flex: 0 0 320px;">
+        <div class="eyebrow">What Is Philosophy?</div>
+        <div class="def-box">
+          <div class="def-title">The Examined Life</div>
+          <div class="def-text">Philosophy is <strong>humanity reflecting upon itself</strong> — the systematic inquiry into reality, truth, consciousness, ethics, and meaning. It is the discipline that asks what other disciplines take for granted.</div>
+          <div class="core-q">
+            <div class="cq-item"><span class="cq-dot"></span>What is real? What can we know?</div>
+            <div class="cq-item"><span class="cq-dot"></span>How should we live? What is good?</div>
+            <div class="cq-item"><span class="cq-dot"></span>What is consciousness? What creates meaning?</div>
+            <div class="cq-item"><span class="cq-dot"></span>What is the structure of a just society?</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="eyebrow">A Civilization-Scale Map of Human Thought</div>
+        <div class="main-title">The Complete Map of <em>Philosophy</em></div>
+        <div class="subtitle">Humanity Thinking About Itself — From Ancient Wisdom to Artificial Intelligence</div>
+        <div class="tagline">"The unexamined life is not worth living." — Socrates, 399 BCE</div>
+        <div class="header-meta" style="margin-top: 14px;">Ancient Thought · Classical Philosophy · Religion & Reason · Enlightenment · Modernity · Existential Crisis · AI & Future</div>
+      </div>
+
+      <div class="header-right">
+        <div class="eyebrow">Relationship Map</div>
+        <div class="def-box">
+          <div class="def-title">Philosophy in Relation To</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px;">
+            <div style="font-size: 11px; color: rgba(248,242,228,0.7); padding: 6px 8px; background: rgba(196,154,60,0.1); border-radius: 3px; border: 0.5px solid rgba(196,154,60,0.2);">
+              <div style="color: var(--gold2); font-size: 10px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px;">Science</div>
+              Asks the "what" and "how" — Philosophy asks "why" and "should"
+            </div>
+            <div style="font-size: 11px; color: rgba(248,242,228,0.7); padding: 6px 8px; background: rgba(74,48,112,0.15); border-radius: 3px; border: 0.5px solid rgba(74,48,112,0.25);">
+              <div style="color: var(--violet3); font-size: 10px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px;">Religion</div>
+              Shares questions of meaning but demands rational justification
+            </div>
+            <div style="font-size: 11px; color: rgba(248,242,228,0.7); padding: 6px 8px; background: rgba(42,107,107,0.12); border-radius: 3px; border: 0.5px solid rgba(42,107,107,0.2);">
+              <div style="color: var(--teal3); font-size: 10px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px;">Psychology</div>
+              Examines the mind from the outside; philosophy examines from within
+            </div>
+            <div style="font-size: 11px; color: rgba(248,242,228,0.7); padding: 6px 8px; background: rgba(44,53,72,0.2); border-radius: 3px; border: 0.5px solid rgba(44,53,72,0.3);">
+              <div style="color: var(--slate3); font-size: 10px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px;">Politics</div>
+              Political theory is applied philosophy of society and justice
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="gold-rule"></div>
+  </div>
+</div>
+
+<!-- ═══ PROGRESSION RIBBON ═══ -->
+<div class="progress-ribbon">
+  <div class="pr-item">
+    <div class="pr-era">800–200 BCE</div>
+    <div class="pr-name">Axial Age</div>
+    <div class="pr-arrow">→</div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-era">470–322 BCE</div>
+    <div class="pr-name">Greek Philosophy</div>
+    <div class="pr-arrow">→</div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-era">600 BCE – 600 CE</div>
+    <div class="pr-name">Eastern Traditions</div>
+    <div class="pr-arrow">→</div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-era">300 BCE – 200 CE</div>
+    <div class="pr-name">Hellenistic Schools</div>
+    <div class="pr-arrow">→</div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-era">500–1400 CE</div>
+    <div class="pr-name">Medieval & Islamic</div>
+    <div class="pr-arrow">→</div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-era">1600–1800</div>
+    <div class="pr-name">Enlightenment</div>
+    <div class="pr-arrow">→</div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-era">1800–1900</div>
+    <div class="pr-name">Modernity</div>
+    <div class="pr-arrow">→</div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-era">1900–2000</div>
+    <div class="pr-name">20th Century</div>
+    <div class="pr-arrow">→</div>
+  </div>
+  <div class="pr-item">
+    <div class="pr-era">2000–Present</div>
+    <div class="pr-name">AI & Future</div>
+  </div>
+</div>
+
+<!-- ═══ MAIN BODY ═══ -->
+<div class="body">
+
+  <!-- ── LEFT COLUMN ── -->
+  <div class="col-left">
+
+    <!-- BRANCHES OF PHILOSOPHY -->
+    <div class="module">
+      <div class="mod-label">Core Disciplines</div>
+      <div class="mod-title">Branches of Philosophy</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Metaphysics</div>
+          <div class="tl-content">What is the fundamental nature of reality? What exists and why does anything exist at all?</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-date">Epistemology</div>
+          <div class="tl-content">What can we know? What is the difference between belief and knowledge? What are the limits of reason?</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Ethics (Moral Philosophy)</div>
+          <div class="tl-content">What is right? How should we act? What constitutes a good life and a just society?</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-date">Logic</div>
+          <div class="tl-content">What are the laws of valid inference? How do we distinguish good arguments from bad ones?</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Political Philosophy</div>
+          <div class="tl-content">What justifies authority? What makes a society just? What are the rights of individuals?</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot slate"></div>
+          <div class="tl-date">Philosophy of Mind</div>
+          <div class="tl-content">What is consciousness? Is the mind identical to the brain? What is the nature of subjective experience?</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot rust"></div>
+          <div class="tl-date">Aesthetics</div>
+          <div class="tl-content">What is beauty? What is the nature of art and artistic experience? Is beauty objective or subjective?</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EASTERN PHILOSOPHY -->
+    <div class="module">
+      <div class="mod-label">Eastern Traditions</div>
+      <div class="mod-title">Eastern Philosophy</div>
+      <div class="mod-body" style="margin-bottom: 10px;">Four major traditions that developed independently of Western thought, emphasizing consciousness, inner transformation, and the nature of suffering and liberation.</div>
+
+      <div class="small-grid">
+        <div class="small-card" style="border-left: 3px solid var(--gold);">
+          <div class="small-card-title">Buddhism</div>
+          <div class="small-card-body">The Four Noble Truths. Life involves suffering (dukkha) arising from attachment. The Eightfold Path leads to liberation (nirvana). Impermanence is fundamental reality.</div>
+        </div>
+        <div class="small-card" style="border-left: 3px solid var(--teal2);">
+          <div class="small-card-title">Vedanta</div>
+          <div class="small-card-body">The Upanishads and Brahman as ultimate reality. Atman (self) equals Brahman (cosmos). Maya: the world of appearances veils deeper truth. Self-inquiry as method.</div>
+        </div>
+        <div class="small-card" style="border-left: 3px solid var(--sage2);">
+          <div class="small-card-title">Taoism</div>
+          <div class="small-card-body">The Tao that can be named is not the eternal Tao. Wu wei: effortless action in harmony with nature. Yin-yang as dynamic complementarity in all things.</div>
+        </div>
+        <div class="small-card" style="border-left: 3px solid var(--slate2);">
+          <div class="small-card-title">Confucianism</div>
+          <div class="small-card-body">Ren (benevolence) as the highest virtue. Social harmony through proper relationships. Self-cultivation as the foundation of political order. Ritual propriety (li).</div>
+        </div>
+      </div>
+
+      <div class="insight-box teal" style="margin-top: 12px;">
+        <div class="insight-text">Eastern philosophy explores the interior of experience where Western tradition examined the exterior world — both are necessary for a complete map of reality.</div>
+      </div>
+    </div>
+
+    <!-- HELLENISTIC -->
+    <div class="module">
+      <div class="mod-label">300 BCE – 200 CE</div>
+      <div class="mod-title">Hellenistic Schools</div>
+
+      <div class="small-grid">
+        <div class="small-card" style="border-left: 3px solid var(--slate2);">
+          <div class="small-card-title">Stoicism</div>
+          <div class="small-card-body">Marcus Aurelius, Epictetus, Seneca. Virtue is the only true good. Control what you can; accept what you cannot. Logos: reason pervades the cosmos. Duty over pleasure.</div>
+        </div>
+        <div class="small-card" style="border-left: 3px solid var(--sage2);">
+          <div class="small-card-title">Epicureanism</div>
+          <div class="small-card-body">Pleasure as the highest good, but defined as absence of pain and anxiety. Simple pleasures over luxury. Friendship as essential to happiness. Reject fear of death.</div>
+        </div>
+        <div class="small-card" style="border-left: 3px solid var(--gold-dim);">
+          <div class="small-card-title">Pyrrhonian Skepticism</div>
+          <div class="small-card-body">Suspend judgment on all matters (epoché). Neither affirm nor deny. Ataraxia (tranquility) follows from not committing to uncertain beliefs about the world.</div>
+        </div>
+        <div class="small-card" style="border-left: 3px solid var(--rust2);">
+          <div class="small-card-title">Neoplatonism</div>
+          <div class="small-card-body">Plotinus: reality emanates from "The One." The soul seeks return to its source through contemplation. Bridged Platonic thought with Christian and Islamic theology.</div>
+        </div>
+      </div>
+
+      <div class="insight-box" style="margin-top: 12px;">
+        <div class="insight-text">"We suffer more in imagination than in reality." Stoicism anticipates Cognitive Behavioral Therapy by 2,000 years — interpretation creates suffering, not events themselves.</div>
+      </div>
+
+      <div class="arrow-row" style="margin-top: 10px;">
+        <span style="font-size: 11px; color: var(--slate2);">Stoicism</span>
+        <div class="arrow-line"></div>
+        <span style="font-size: 11px; color: var(--teal);">CBT · Mindfulness · Resilience Science</span>
+      </div>
+    </div>
+
+    <!-- HUMAN NATURE VIEWS -->
+    <div class="module">
+      <div class="mod-label">A Perennial Debate</div>
+      <div class="mod-title gold">Views on Human Nature</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Hobbes</div>
+          <div class="tl-content">Humans are competitive and dangerous. Without authority, life is "solitary, poor, nasty, brutish, and short." Requires strong sovereign.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-date">Rousseau</div>
+          <div class="tl-content">Humans are born good; civilization corrupts. The "noble savage" concept. Civil society creates inequality and alienation.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Aristotle</div>
+          <div class="tl-content">Humans are political animals (zoon politikon) who flourish through virtue, reason, and community — not in isolation.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot slate"></div>
+          <div class="tl-date">Buddhism</div>
+          <div class="tl-content">Suffering arises from ignorance and attachment. Humans are capable of liberation through sustained self-awareness and ethical practice.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── CENTER COLUMN ── -->
+  <div class="main-col">
+
+    <!-- ERA 1: AXIAL AGE -->
+    <div class="era-block" style="background: rgba(196,154,60,0.04);">
+      <div class="era-header">
+        <div class="era-name">The Axial Age</div>
+        <div class="era-span">800–200 BCE · Independent Emergence</div>
+      </div>
+      <div class="era-desc">Karl Jaspers identified a remarkable synchronicity: across disconnected civilizations, human consciousness made a decisive leap. Thinkers in India, Greece, and China independently developed reflective self-awareness, ethics, and systematic reasoning — permanently transforming what it means to be human.</div>
+      <div class="axial-grid">
+        <div class="axial-civ india">
+          <div class="axial-name">Ancient India</div>
+          <div class="axial-items">Upanishads: self-inquiry<br>Dharma & cosmic order<br>Consciousness (Brahman)<br>Liberation (moksha)<br>Debate traditions (tarka)</div>
+        </div>
+        <div class="axial-civ greece">
+          <div class="axial-name">Ancient Greece</div>
+          <div class="axial-items">Logic & dialectic<br>Rational inquiry<br>Democracy & citizenship<br>Virtue & eudaimonia<br>Cosmological speculation</div>
+        </div>
+        <div class="axial-civ china">
+          <div class="axial-name">Ancient China</div>
+          <div class="axial-items">Social harmony<br>Ethics of relationship<br>Balance (yin-yang)<br>Self-cultivation<br>Heaven and human order</div>
+        </div>
+      </div>
+      <div class="insight-box" style="margin-top: 12px;">
+        <div class="insight-text">For the first time, humans began to think about thinking — to question custom, to step outside their own perspective and reason about reason itself. This second-order reflection is the birth of philosophy.</div>
+      </div>
+    </div>
+
+    <!-- ERA 2: GREEK PHILOSOPHY -->
+    <div class="era-block">
+      <div class="era-header">
+        <div class="era-name">Greek Philosophy — The Foundation</div>
+        <div class="era-span">470–322 BCE · Athens</div>
+      </div>
+      <div class="era-desc">Three generations of Athenian philosophers created the vocabulary, methods, and questions that would define Western intellectual tradition for 2,500 years. From Socrates' demand for definitions through Aristotle's encyclopedic synthesis, Greek philosophy established the basic framework within which almost all subsequent Western thought operates.</div>
+      <div class="phil-grid">
+        <div class="phil-card">
+          <div class="phil-accent accent-gold"></div>
+          <div class="phil-era">Philosopher</div>
+          <div class="phil-name">Socrates</div>
+          <div class="phil-dates">469–399 BCE</div>
+          <div class="phil-ideas">The Socratic method: expose ignorance through questioning. Virtue is knowledge — evil arises from ignorance. The examined life as the only life worth living. Wrote nothing; known through Plato.</div>
+          <div class="phil-quote">"I know that I know nothing" — the foundation of intellectual humility and scientific skepticism.</div>
+        </div>
+        <div class="phil-card">
+          <div class="phil-accent accent-slate"></div>
+          <div class="phil-era">Philosopher</div>
+          <div class="phil-name">Plato</div>
+          <div class="phil-dates">428–348 BCE</div>
+          <div class="phil-ideas">Theory of Forms: true reality is abstract, eternal, and perfect. The Allegory of the Cave: most humans mistake shadows for reality. The philosopher-king as ideal ruler. Mathematics as the highest science.</div>
+          <div class="phil-quote">"The Allegory of the Cave" — prisoners mistake shadows on a wall for the whole of reality. Education is the turning of the soul.</div>
+        </div>
+        <div class="phil-card">
+          <div class="phil-accent accent-teal"></div>
+          <div class="phil-era">Philosopher</div>
+          <div class="phil-name">Aristotle</div>
+          <div class="phil-dates">384–322 BCE</div>
+          <div class="phil-ideas">Father of logic, biology, physics, ethics, and literary criticism. Virtue ethics: the good life as eudaimonia (flourishing) through habituation of virtue. The four causes. Substance as primary reality.</div>
+          <div class="phil-quote">"We are what we repeatedly do. Excellence, then, is not an act but a habit." — laying the groundwork for all science and virtue ethics.</div>
+        </div>
+      </div>
+      <div class="arrow-row" style="margin-top: 14px;">
+        <span style="font-size: 11px; color: var(--slate2);">Aristotle's Logic & Natural Science</span>
+        <div class="arrow-line"></div>
+        <span style="font-size: 11px; color: var(--teal);">Scientific Method · Modern Logic · AI Formal Systems · Virtue Ethics Revival</span>
+      </div>
+    </div>
+
+    <!-- ERA 3: MEDIEVAL -->
+    <div class="era-block" style="background: rgba(44,53,72,0.04);">
+      <div class="era-header">
+        <div class="era-name">Medieval & Islamic Philosophy</div>
+        <div class="era-span">500–1400 CE · Faith Seeking Reason</div>
+      </div>
+      <div class="era-desc">Far from being a "dark age," medieval philosophy was a period of sophisticated synthesis. Islamic scholars preserved, translated, and extended Greek learning while European scholastics wrestled with the relationship between faith and reason — giving birth to the university as an institution.</div>
+      <div class="era-grid">
+        <div>
+          <div class="small-card" style="border-left: 3px solid var(--gold); margin-bottom: 8px;">
+            <div class="small-card-title">Augustine (354–430)</div>
+            <div class="small-card-body">Fused Platonism with Christianity. The City of God vs. the City of Man. Original sin, free will, and divine grace. Time as a creation — God exists outside it. Confessions as first autobiography.</div>
+          </div>
+          <div class="small-card" style="border-left: 3px solid var(--slate2);">
+            <div class="small-card-title">Thomas Aquinas (1225–1274)</div>
+            <div class="small-card-body">Aristotle + Christianity. Five Ways (proofs for God's existence). Natural law as foundation for ethics. Faith and reason are not enemies — reason can prepare the ground for faith.</div>
+          </div>
+        </div>
+        <div>
+          <div class="small-card" style="border-left: 3px solid var(--teal2); margin-bottom: 8px;">
+            <div class="small-card-title">Avicenna (Ibn Sīnā) (980–1037)</div>
+            <div class="small-card-body">The Floating Man thought experiment (anticipates Descartes by 600 years). Systematic encyclopedia of medicine and philosophy. Unified Aristotelian science with Islamic theology.</div>
+          </div>
+          <div class="small-card" style="border-left: 3px solid var(--sage2);">
+            <div class="small-card-title">Averroes (Ibn Rushd) (1126–1198)</div>
+            <div class="small-card-body">The Commentator: definitive interpreter of Aristotle for medieval Europe. Double truth doctrine: philosophical and religious truth need not conflict. Transmitted Greek thought to Renaissance Europe.</div>
+          </div>
+        </div>
+      </div>
+      <div class="tag-row" style="margin-top: 10px;">
+        <span class="tag tag-gold">Transmission of Knowledge</span>
+        <span class="tag tag-teal">Birth of Universities</span>
+        <span class="tag tag-slate">Faith vs. Reason</span>
+        <span class="tag tag-sage">Arabic Science</span>
+        <span class="tag tag-violet">Scholastic Method</span>
+      </div>
+    </div>
+
+    <!-- ERA 4: ENLIGHTENMENT -->
+    <div class="era-block">
+      <div class="era-header">
+        <div class="era-name">Scientific Revolution & Enlightenment</div>
+        <div class="era-span">1600–1800 · The Age of Reason</div>
+      </div>
+      <div class="era-desc">The most consequential intellectual revolution in human history. The mechanization of nature, the trust in human reason, and the birth of empirical science together overturned centuries of authority and tradition — and created the modern world.</div>
+      <div class="era-grid-3">
+        <div class="phil-card">
+          <div class="phil-accent accent-teal"></div>
+          <div class="phil-name">Descartes</div>
+          <div class="phil-dates">1596–1650 · Rationalist</div>
+          <div class="phil-ideas">Cogito ergo sum: I think, therefore I am. Methodological doubt as foundation. Mind-body dualism. Mathematics as the model of knowledge. Innate ideas.</div>
+        </div>
+        <div class="phil-card">
+          <div class="phil-accent accent-slate"></div>
+          <div class="phil-name">Locke · Hume</div>
+          <div class="phil-dates">Empiricists · 1600–1700s</div>
+          <div class="phil-ideas">All knowledge from experience (Locke). The self is a bundle of perceptions (Hume). Causation is a habit of mind. Limits of human understanding. Natural rights.</div>
+        </div>
+        <div class="phil-card">
+          <div class="phil-accent accent-gold"></div>
+          <div class="phil-name">Kant</div>
+          <div class="phil-dates">1724–1804 · Synthesis</div>
+          <div class="phil-ideas">Synthetic a priori judgments. Space and time are forms of intuition, not properties of things. The Categorical Imperative. Sapere aude — dare to know. Copernican revolution in philosophy.</div>
+        </div>
+      </div>
+      <div class="insight-box teal" style="margin-top: 12px;">
+        <div class="insight-text">Enlightenment philosophy gave us democracy, human rights, the scientific method, and the idea of progress. Kant's critical philosophy synthesized rationalism and empiricism, defining the limits and possibilities of human reason.</div>
+      </div>
+      <div class="arrow-row" style="margin-top: 10px;">
+        <span style="font-size: 11px; color: var(--slate2);">Enlightenment Values</span>
+        <div class="arrow-line"></div>
+        <span style="font-size: 11px; color: var(--teal);">Liberal Democracy · Human Rights · Scientific Institutions · Constitutional Government</span>
+      </div>
+    </div>
+
+    <!-- ERA 5: MODERNITY (dark) -->
+    <div class="era-block era-dark">
+      <div class="era-header" style="border-bottom-color: rgba(196,154,60,0.2);">
+        <div class="era-name">Modernity, Industrialization & Crisis</div>
+        <div class="era-span">1800–1900 · The Machine Age</div>
+      </div>
+      <div class="era-desc">Industrial capitalism transformed human experience at unprecedented speed. Philosophers struggled to diagnose the spiritual and social costs of mechanization, class conflict, and the collapse of traditional meaning structures.</div>
+      <div class="phil-grid">
+        <div class="phil-card">
+          <div class="phil-accent accent-rust"></div>
+          <div class="phil-name">Karl Marx</div>
+          <div class="phil-dates">1818–1883</div>
+          <div class="phil-ideas">Historical materialism: material conditions determine consciousness. Class struggle as the engine of history. Alienated labor under capitalism. The critique of ideology. Communism as resolution.</div>
+          <div class="phil-quote">"The philosophers have only interpreted the world; the point is to change it." — the turn from contemplation to action.</div>
+        </div>
+        <div class="phil-card">
+          <div class="phil-accent accent-gold"></div>
+          <div class="phil-name">Nietzsche</div>
+          <div class="phil-dates">1844–1900</div>
+          <div class="phil-ideas">"God is dead" — the collapse of the metaphysical foundations of Western culture. Nihilism as crisis to be overcome. The Übermensch: create your own values. Will to power. Eternal recurrence.</div>
+          <div class="phil-quote">"What doesn't kill me makes me stronger." — and the harder question: who will create new values in God's absence?</div>
+        </div>
+        <div class="phil-card">
+          <div class="phil-accent accent-violet"></div>
+          <div class="phil-name">Early Existentialism</div>
+          <div class="phil-dates">Kierkegaard · 1813–1855</div>
+          <div class="phil-ideas">The individual vs. the crowd. Anxiety as the dizziness of freedom. The leap of faith. Three stages of existence: aesthetic, ethical, religious. Subjectivity is truth.</div>
+          <div class="phil-quote">"Anxiety is the dizziness of freedom." The awareness of infinite possibility is paralyzing.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ERA 6: 20TH CENTURY (dark) -->
+    <div class="era-block era-dark" style="background: #17160f;">
+      <div class="era-header" style="border-bottom-color: rgba(196,154,60,0.2);">
+        <div class="era-name">20th Century Philosophy</div>
+        <div class="era-span">1900–2000 · Fragmentation & Depth</div>
+      </div>
+      <div class="era-desc">Philosophy fractured into competing schools: continental thinkers explored existence, language, and power while analytic philosophers pursued rigor and clarity. The century's horrors demanded new frameworks for understanding freedom, responsibility, and evil.</div>
+      <div class="era-grid">
+        <div>
+          <div class="small-card" style="background: rgba(255,255,255,0.05); border-color: rgba(196,154,60,0.15); border-left: 3px solid var(--rust2); margin-bottom: 8px;">
+            <div class="small-card-title" style="color: var(--paper);">Sartre & Existentialism</div>
+            <div class="small-card-body" style="color: rgba(248,242,228,0.65);">Existence precedes essence. We are condemned to be free — no predetermined nature, only choices. Bad faith: fleeing from freedom into roles. Authentic existence demands radical self-creation.</div>
+          </div>
+          <div class="small-card" style="background: rgba(255,255,255,0.05); border-color: rgba(196,154,60,0.15); border-left: 3px solid var(--sage2);">
+            <div class="small-card-title" style="color: var(--paper);">Camus & Absurdism</div>
+            <div class="small-card-body" style="color: rgba(248,242,228,0.65);">The absurd: the confrontation between our hunger for meaning and the universe's silence. Neither suicide nor leap of faith — revolt. "One must imagine Sisyphus happy."</div>
+          </div>
+        </div>
+        <div>
+          <div class="small-card" style="background: rgba(255,255,255,0.05); border-color: rgba(196,154,60,0.15); border-left: 3px solid var(--teal2); margin-bottom: 8px;">
+            <div class="small-card-title" style="color: var(--paper);">Wittgenstein</div>
+            <div class="small-card-body" style="color: rgba(248,242,228,0.65);">Early: the limits of language are the limits of the world. Late: meaning is use; philosophical problems arise from misuse of language. Language games and forms of life. "Whereof one cannot speak, thereof one must be silent."</div>
+          </div>
+          <div class="small-card" style="background: rgba(255,255,255,0.05); border-color: rgba(196,154,60,0.15); border-left: 3px solid var(--violet2);">
+            <div class="small-card-title" style="color: var(--paper);">Foucault & Power</div>
+            <div class="small-card-body" style="color: rgba(248,242,228,0.65);">Knowledge and power are inseparable. Institutions create subjects. Surveillance as social control (the Panopticon). Genealogy: history of the present. Norms define the normal by constructing the abnormal.</div>
+          </div>
+        </div>
+      </div>
+      <div class="arrow-row" style="margin-top: 12px;">
+        <span style="font-size: 11px; color: var(--slate3);">Foucault's Power/Knowledge</span>
+        <div class="arrow-line" style="background: var(--slate3);"></div>
+        <span style="font-size: 11px; color: var(--teal3);">Social Media Algorithms · Surveillance Capitalism · Platform Power · Cancel Culture</span>
+      </div>
+    </div>
+
+    <!-- ERA 7: AI & FUTURE -->
+    <div class="era-block era-future">
+      <div class="era-header" style="border-bottom-color: rgba(100,140,200,0.25);">
+        <div class="era-name">AI, Consciousness & The Future</div>
+        <div class="era-span">1950–Present · The Post-Human Question</div>
+      </div>
+      <div class="era-desc">For the first time in history, philosophy faces an entity that may match or exceed human intelligence. Ancient questions about mind, consciousness, and ethics return with existential urgency — now with technological stakes attached.</div>
+      <div class="era-grid-3">
+        <div class="phil-card">
+          <div class="phil-accent" style="background: var(--slate3);"></div>
+          <div class="phil-name" style="color: rgba(200,215,240,0.95);">Alan Turing</div>
+          <div class="phil-dates" style="color: rgba(200,215,240,0.5);">1912–1954</div>
+          <div class="phil-ideas" style="color: rgba(200,215,240,0.65);">Can machines think? The Turing Test: behavioral indistinguishability as the criterion of intelligence. Computationalism: mind as information processing. Laid foundations of computer science and AI.</div>
+        </div>
+        <div class="phil-card">
+          <div class="phil-accent" style="background: var(--teal3);"></div>
+          <div class="phil-name" style="color: rgba(200,215,240,0.95);">David Chalmers</div>
+          <div class="phil-dates" style="color: rgba(200,215,240,0.5);">1966–</div>
+          <div class="phil-ideas" style="color: rgba(200,215,240,0.65);">The Hard Problem of Consciousness: even a complete physical description of the brain cannot explain why there is subjective experience (qualia) at all. Zombies thought experiment. Panpsychism as possibility.</div>
+        </div>
+        <div class="phil-card">
+          <div class="phil-accent" style="background: var(--violet3);"></div>
+          <div class="phil-name" style="color: rgba(200,215,240,0.95);">Nick Bostrom</div>
+          <div class="phil-dates" style="color: rgba(200,215,240,0.5);">1973–</div>
+          <div class="phil-ideas" style="color: rgba(200,215,240,0.65);">Superintelligence: the control problem. Simulation theory: we are probably living in a computer simulation. Existential risk as the most important category of problem facing humanity.</div>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px;">
+        <div style="background: rgba(60,80,130,0.15); border: 0.5px solid rgba(100,140,200,0.2); border-radius: 3px; padding: 12px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--slate3); text-transform: uppercase; margin-bottom: 8px;">Key Tensions</div>
+          <div class="arrow-row" style="margin: 4px 0;"><span style="font-size: 11px; color: rgba(200,215,240,0.75);">Intelligence</span><div class="arrow-line" style="background: var(--slate3);"></div><span style="font-size: 11px; color: rgba(200,215,240,0.75);">Wisdom</span></div>
+          <div class="arrow-row" style="margin: 4px 0;"><span style="font-size: 11px; color: rgba(200,215,240,0.75);">Technology</span><div class="arrow-line" style="background: var(--slate3);"></div><span style="font-size: 11px; color: rgba(200,215,240,0.75);">Humanity</span></div>
+          <div class="arrow-row" style="margin: 4px 0;"><span style="font-size: 11px; color: rgba(200,215,240,0.75);">Progress</span><div class="arrow-line" style="background: var(--slate3);"></div><span style="font-size: 11px; color: rgba(200,215,240,0.75);">Sustainability</span></div>
+          <div class="arrow-row" style="margin: 4px 0;"><span style="font-size: 11px; color: rgba(200,215,240,0.75);">Capability</span><div class="arrow-line" style="background: var(--slate3);"></div><span style="font-size: 11px; color: rgba(200,215,240,0.75);">Alignment</span></div>
+        </div>
+        <div style="background: rgba(60,80,130,0.15); border: 0.5px solid rgba(100,140,200,0.2); border-radius: 3px; padding: 12px;">
+          <div style="font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.15em; color: var(--slate3); text-transform: uppercase; margin-bottom: 8px;">Open Questions</div>
+          <div class="timeline" style="padding-left: 16px;">
+            <div class="tl-item" style="margin-bottom: 8px;">
+              <div class="tl-dot" style="border-color: var(--slate3); left: -12px;"></div>
+              <div class="tl-content" style="color: rgba(200,215,240,0.65); font-size: 11px;">Can silicon substrates give rise to genuine consciousness?</div>
+            </div>
+            <div class="tl-item" style="margin-bottom: 8px;">
+              <div class="tl-dot" style="border-color: var(--teal3); left: -12px;"></div>
+              <div class="tl-content" style="color: rgba(200,215,240,0.65); font-size: 11px;">What moral status should artificial minds receive?</div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot" style="border-color: var(--violet3); left: -12px;"></div>
+              <div class="tl-content" style="color: rgba(200,215,240,0.65); font-size: 11px;">How do we preserve human agency in an age of superintelligence?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── RIGHT COLUMN ── -->
+  <div class="col-right">
+
+    <!-- THE BIG AXES -->
+    <div class="module">
+      <div class="mod-label">Perennial Tensions</div>
+      <div class="mod-title">The Big Philosophical Axes</div>
+      <div class="mod-body" style="margin-bottom: 12px;">Every civilization must navigate these fundamental tensions. No resolution is final — the debate is permanent and generative.</div>
+
+      <div class="axes-row">
+        <div class="axis-a">Reason</div>
+        <div class="axis-sep">⇄</div>
+        <div class="axis-b">Emotion</div>
+      </div>
+      <div class="axis-desc" style="margin-bottom: 10px; color: var(--ink3); font-size: 10.5px; font-style: italic; padding-left: 10px;">Logos vs. Pathos · Stoic ideal vs. Romantic revolt · Kant vs. Hume</div>
+
+      <div class="axes-row">
+        <div class="axis-a">Freedom</div>
+        <div class="axis-sep">⇄</div>
+        <div class="axis-b">Security</div>
+      </div>
+      <div class="axis-desc" style="margin-bottom: 10px; color: var(--ink3); font-size: 10.5px; font-style: italic; padding-left: 10px;">Hobbes' sovereign vs. Mill's liberty · The liberal paradox</div>
+
+      <div class="axes-row">
+        <div class="axis-a">Capitalism</div>
+        <div class="axis-sep">⇄</div>
+        <div class="axis-b">Equality</div>
+      </div>
+      <div class="axis-desc" style="margin-bottom: 10px; color: var(--ink3); font-size: 10.5px; font-style: italic; padding-left: 10px;">Market efficiency vs. distributive justice · Rawls vs. Nozick</div>
+
+      <div class="axes-row">
+        <div class="axis-a">Individual</div>
+        <div class="axis-sep">⇄</div>
+        <div class="axis-b">Collective</div>
+      </div>
+      <div class="axis-desc" style="margin-bottom: 10px; color: var(--ink3); font-size: 10.5px; font-style: italic; padding-left: 10px;">Liberalism vs. Communitarianism · Rights vs. obligations</div>
+
+      <div class="axes-row">
+        <div class="axis-a">Science</div>
+        <div class="axis-sep">⇄</div>
+        <div class="axis-b">Spirituality</div>
+      </div>
+      <div class="axis-desc" style="margin-bottom: 10px; color: var(--ink3); font-size: 10.5px; font-style: italic; padding-left: 10px;">Empirical explanation vs. existential meaning · The consilience debate</div>
+
+      <div class="axes-row">
+        <div class="axis-a">Progress</div>
+        <div class="axis-sep">⇄</div>
+        <div class="axis-b">Sustainability</div>
+      </div>
+      <div class="axis-desc" style="margin-bottom: 10px; color: var(--ink3); font-size: 10.5px; font-style: italic; padding-left: 10px;">Promethean growth vs. ecological limits · The Anthropocene dilemma</div>
+
+      <div class="axes-row">
+        <div class="axis-a">Nihilism</div>
+        <div class="axis-sep">⇄</div>
+        <div class="axis-b">Meaning</div>
+      </div>
+      <div class="axis-desc" style="margin-bottom: 10px; color: var(--ink3); font-size: 10.5px; font-style: italic; padding-left: 10px;">Nothing is objectively significant vs. meaning is created · Nietzsche vs. Frankl</div>
+
+      <div class="axes-row">
+        <div class="axis-a">Realism</div>
+        <div class="axis-sep">⇄</div>
+        <div class="axis-b">Idealism</div>
+      </div>
+      <div class="axis-desc" style="color: var(--ink3); font-size: 10.5px; font-style: italic; padding-left: 10px;">World exists independently vs. mind constitutes reality · The oldest debate</div>
+    </div>
+
+    <!-- ENLIGHTENMENT THINKERS -->
+    <div class="module">
+      <div class="mod-label">The Scientific Revolution</div>
+      <div class="mod-title slate">Architects of Modern Thought</div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Galileo (1564–1642)</div>
+          <div class="tl-content"><strong>The book of nature is written in mathematics.</strong> Observation and experiment over ancient authority. Heliocentrism. Conflict with Church as a template for science vs. dogma.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-date">Newton (1643–1727)</div>
+          <div class="tl-content"><strong>Laws of motion, gravity, calculus.</strong> Mechanism: the universe as a deterministic clockwork. Absolute space and time. The apex of the Scientific Revolution.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-date">Locke (1632–1704)</div>
+          <div class="tl-content"><strong>Tabula rasa: mind as blank slate.</strong> Natural rights to life, liberty, and property. Consent of the governed. Directly shaped the American Declaration of Independence.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot slate"></div>
+          <div class="tl-date">Hume (1711–1776)</div>
+          <div class="tl-content"><strong>The problem of induction.</strong> Causation is a mental habit, not a feature of reality. The is-ought gap (Hume's Guillotine). Destroyed the cosmological argument for God.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot rust"></div>
+          <div class="tl-date">Kant (1724–1804)</div>
+          <div class="tl-content"><strong>Woken from dogmatic slumber by Hume.</strong> Space, time, and causality are conditions of experience, not features of things-in-themselves. The Categorical Imperative as universal moral law.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTEMPORARY ISSUES -->
+    <div class="module">
+      <div class="mod-label">Contemporary Domains</div>
+      <div class="mod-title">Future Philosophical Frontiers</div>
+      <div class="small-grid">
+        <div class="small-card" style="border-left: 3px solid var(--slate2);">
+          <div class="small-card-title">Philosophy of Mind</div>
+          <div class="small-card-body">The hard problem. Functionalism vs. qualia. Consciousness studies. The Chinese Room. Extended mind thesis. Neural correlates of consciousness.</div>
+        </div>
+        <div class="small-card" style="border-left: 3px solid var(--teal2);">
+          <div class="small-card-title">AI Ethics</div>
+          <div class="small-card-body">Alignment. Moral status of AI. Bias and fairness. Autonomy vs. control. Value learning. The paperclip maximizer and other thought experiments about misaligned goals.</div>
+        </div>
+        <div class="small-card" style="border-left: 3px solid var(--sage2);">
+          <div class="small-card-title">Environmental Ethics</div>
+          <div class="small-card-body">Do non-human entities have intrinsic moral value? Deep ecology vs. anthropocentrism. Intergenerational justice. The rights of nature. Climate ethics and obligations to future persons.</div>
+        </div>
+        <div class="small-card" style="border-left: 3px solid var(--violet2);">
+          <div class="small-card-title">Existential Risk</div>
+          <div class="small-card-body">Longtermism: the moral weight of future persons. AI risk, bioengineering, nuclear war. Expected value theory applied to civilization-scale threats. The vulnerable world hypothesis.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNIVERSAL INSIGHTS -->
+    <div class="module">
+      <div class="mod-label">Enduring Wisdom</div>
+      <div class="mod-title gold">What Philosophy Teaches</div>
+      <div class="timeline" style="margin-top: 8px;">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">Self-knowledge is the beginning of all wisdom — and the hardest form of knowledge to achieve.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot teal"></div>
+          <div class="tl-content">Question everything, especially what everyone assumes — including yourself. Especially yourself.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">The examined life is not comfortable — but it is the only kind worth having.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot slate"></div>
+          <div class="tl-content">Power corrupts not just politics but thought — all knowledge serves someone's interest.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot rust"></div>
+          <div class="tl-content">Meaning is not found — it is made. And this is both the burden and the freedom of existence.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-content">Technology increases power faster than it increases wisdom. The gap is the crisis of our century.</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /body -->
+
+<!-- ═══ SYNTHESIS FOOTER ═══ -->
+<div class="synthesis">
+  <div class="synth-inner">
+    <div style="text-align: center; margin-bottom: 28px;">
+      <div class="eyebrow" style="color: var(--gold-dim);">Final Synthesis</div>
+      <div style="font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--paper); line-height: 1.2;">
+        Philosophy is humanity trying to understand
+      </div>
+    </div>
+    <div class="synth-grid">
+      <div>
+        <div class="synth-label">Six Dimensions</div>
+        <ul class="synth-items">
+          <li><strong>Reality</strong> — What exists and what is the nature of existence itself?</li>
+          <li><strong>Consciousness</strong> — What is the nature of inner experience? Why is there something it is like to be?</li>
+          <li><strong>Morality</strong> — What ought we to do? What makes an action right or wrong?</li>
+          <li><strong>Society</strong> — What makes a community just? How should power be organized and constrained?</li>
+          <li><strong>Meaning</strong> — Why does any of this matter? What gives a life significance?</li>
+          <li><strong>Itself</strong> — How do we know what we think we know? What are the limits of reason?</li>
+        </ul>
+      </div>
+      <div>
+        <div class="synth-label">The Arc of History</div>
+        <div class="synth-body">
+          From the first Axial thinkers who stepped outside custom to question it, through Socrates who made questioning itself a practice, through medieval scholars who preserved reason under theological pressure, through Enlightenment revolutionaries who trusted reason to redesign civilization — to Nietzsche who diagnosed reason's crisis, to Sartre who staked everything on radical freedom, to Turing who built thinking machines — philosophy has been the record of humanity taking itself as its own object of inquiry.
+        </div>
+        <div class="final-insight">
+          "Technology increases power faster than wisdom. The central task of philosophy — and civilization — is to close that gap before it closes us."
+        </div>
+      </div>
+      <div>
+        <div class="synth-label">The Living Tradition</div>
+        <div class="synth-body" style="margin-bottom: 16px;">
+          Philosophy is not merely academic. Every time you question an assumption, examine your values, consider another's perspective, or ask what makes a life well-lived — you are practicing philosophy. The questions are 2,500 years old; the urgency is today's.
+        </div>
+        <div class="synth-label">What Remains</div>
+        <ul class="synth-items">
+          <li><strong>Socratic humility:</strong> I know that I don't know — and that is the beginning.</li>
+          <li><strong>Critical thinking:</strong> Examine evidence. Question conclusions. Follow arguments wherever they lead.</li>
+          <li><strong>Ethical seriousness:</strong> How should we live? The question is never finished.</li>
+          <li><strong>Wonder:</strong> That anything exists at all is astonishing. Philosophy begins in wonder and does not outgrow it.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gold-rule" style="margin-top: 28px;"></div>
+    <div style="text-align: center; margin-top: 16px; font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; color: var(--gold-dim); text-transform: uppercase;">
+      Ancient Thought · Greek Philosophy · Eastern Wisdom · Medieval Synthesis · Scientific Revolution · Enlightenment · Modernity · Existentialism · Postmodernism · AI & Future
+    </div>
+  </div>
+</div>
+
+</div><!-- /inner -->
+</div><!-- /canvas -->
+</body>
+</html>
